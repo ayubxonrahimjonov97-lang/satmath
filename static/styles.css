@@ -1,7 +1,7 @@
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap");
 
 /* =========================================================
-   SATMATH — GLOBAL STYLES
+   SATMATH — GLOBAL
    ========================================================= */
 
 :root {
@@ -27,25 +27,34 @@
 
     --background: #f8fafc;
     --surface: #ffffff;
-    --surface-hover: #f9fafb;
 
     --border: #e5e7eb;
     --border-light: #eef0f3;
 
-    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
     --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.07);
     --shadow-lg: 0 15px 40px rgba(15, 23, 42, 0.09);
-    --shadow-xl: 0 25px 60px rgba(15, 23, 42, 0.12);
 
     --radius-sm: 8px;
     --radius-md: 12px;
     --radius-lg: 16px;
     --radius-xl: 22px;
 
-    --container: 1120px;
+    --container: 1080px;
 
-    --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    --font-heading: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-body:
+        "DM Sans",
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+
+    --font-heading:
+        "Manrope",
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
 
     --transition: 0.2s ease;
 }
@@ -72,7 +81,7 @@ body {
     background:
         radial-gradient(
             circle at 10% 0%,
-            rgba(37, 99, 235, 0.05),
+            rgba(37, 99, 235, 0.045),
             transparent 30%
         ),
         var(--background);
@@ -106,6 +115,7 @@ button {
 a {
     color: var(--primary);
     text-decoration: none;
+
     transition:
         color var(--transition),
         background-color var(--transition),
@@ -145,18 +155,25 @@ h6 {
 }
 
 h1 {
-    margin-bottom: 20px;
-    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    margin-bottom: 18px;
+
+    /*
+       Kept deliberately moderate.
+       Prevents pages such as
+       "Problem-Solving & Data Analysis"
+       from becoming enormous.
+    */
+    font-size: clamp(2rem, 4vw, 3.2rem);
 }
 
 h2 {
-    margin-bottom: 16px;
-    font-size: clamp(1.5rem, 3vw, 2.1rem);
+    margin-bottom: 14px;
+    font-size: clamp(1.4rem, 2.5vw, 1.9rem);
 }
 
 h3 {
-    margin-bottom: 12px;
-    font-size: 1.2rem;
+    margin-bottom: 10px;
+    font-size: 1.15rem;
 }
 
 p {
@@ -165,9 +182,11 @@ p {
 }
 
 main > p {
-    max-width: 650px;
-    margin-bottom: 34px;
-    font-size: 1.1rem;
+    max-width: 620px;
+    margin-bottom: 30px;
+
+    font-size: 1.05rem;
+    line-height: 1.7;
 }
 
 
@@ -180,20 +199,23 @@ nav {
     top: 0;
     z-index: 100;
 
-    min-height: 72px;
-    padding: 0 max(5vw, 24px);
+    min-height: 70px;
+
+    padding: 0 max(5vw, 28px);
 
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
 
-    background: rgba(255, 255, 255, 0.88);
+    background: rgba(255, 255, 255, 0.92);
+
     border-bottom: 1px solid rgba(229, 231, 235, 0.9);
 
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
 
-    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+    box-shadow:
+        0 1px 3px rgba(15, 23, 42, 0.03);
 }
 
 nav::before {
@@ -204,7 +226,7 @@ nav::before {
     color: var(--text);
 
     font-family: var(--font-heading);
-    font-size: 1.25rem;
+    font-size: 1.2rem;
     font-weight: 800;
 
     letter-spacing: -0.04em;
@@ -214,8 +236,9 @@ nav a {
     display: inline-flex;
     align-items: center;
 
-    min-height: 40px;
-    padding: 8px 14px;
+    min-height: 38px;
+
+    padding: 7px 13px;
 
     border-radius: var(--radius-sm);
 
@@ -232,15 +255,39 @@ nav a:hover {
 
 
 /* =========================================================
-   MAIN CONTAINER
+   MAIN
    ========================================================= */
 
 main {
     width: min(var(--container), 90%);
-    min-height: calc(100vh - 72px);
+
+    min-height: calc(100vh - 70px);
 
     margin: 0 auto;
-    padding: 72px 0 100px;
+
+    padding: 55px 0 80px;
+}
+
+
+/* =========================================================
+   HOME PAGE
+   ========================================================= */
+
+main > h1:first-child {
+    max-width: 800px;
+
+    color: var(--text);
+
+    background: none;
+
+    -webkit-text-fill-color: initial;
+}
+
+main > h1:first-child + p {
+    max-width: 600px;
+
+    font-size: 1.05rem;
+    line-height: 1.7;
 }
 
 
@@ -252,12 +299,15 @@ button,
 main > a,
 form + a {
     display: inline-flex;
+
     align-items: center;
     justify-content: center;
+
     gap: 8px;
 
-    min-height: 46px;
-    padding: 12px 20px;
+    min-height: 44px;
+
+    padding: 11px 19px;
 
     border-radius: var(--radius-md);
 
@@ -265,13 +315,13 @@ form + a {
     color: #ffffff;
 
     font-family: var(--font-body);
-    font-size: 0.95rem;
+    font-size: 0.94rem;
     font-weight: 700;
 
     cursor: pointer;
 
     box-shadow:
-        0 4px 10px rgba(37, 99, 235, 0.18);
+        0 4px 10px rgba(37, 99, 235, 0.16);
 
     transition:
         background-color var(--transition),
@@ -288,7 +338,7 @@ form + a:hover {
     transform: translateY(-1px);
 
     box-shadow:
-        0 7px 18px rgba(37, 99, 235, 0.24);
+        0 7px 16px rgba(37, 99, 235, 0.22);
 }
 
 button:active,
@@ -300,48 +350,21 @@ form + a:active {
 button:focus-visible,
 a:focus-visible,
 input:focus-visible {
-    outline: 3px solid rgba(37, 99, 235, 0.22);
+    outline: 3px solid rgba(37, 99, 235, 0.2);
     outline-offset: 2px;
 }
 
 
 /* =========================================================
-   HOME PAGE
-   ========================================================= */
-
-main > h1:first-child {
-    max-width: 850px;
-
-    background:
-        linear-gradient(
-            135deg,
-            #111827 20%,
-            #2563eb 80%
-        );
-
-    -webkit-background-clip: text;
-    background-clip: text;
-
-    -webkit-text-fill-color: transparent;
-}
-
-main > h1:first-child + p {
-    max-width: 650px;
-
-    font-size: 1.2rem;
-    line-height: 1.7;
-}
-
-
-/* =========================================================
-   CARDS
+   GENERAL CARDS
    ========================================================= */
 
 main > div {
     position: relative;
 
-    margin: 18px 0;
-    padding: 28px;
+    margin: 16px 0;
+
+    padding: 26px;
 
     background: var(--surface);
 
@@ -359,17 +382,17 @@ main > div {
 main > div:hover {
     transform: translateY(-2px);
 
-    border-color: #d4d9e1;
+    border-color: #d5dae2;
 
     box-shadow: var(--shadow-md);
 }
 
 main > div h2 {
-    margin-bottom: 8px;
+    margin-bottom: 7px;
 }
 
 main > div p {
-    margin-bottom: 20px;
+    margin-bottom: 18px;
 }
 
 main > div a {
@@ -401,22 +424,23 @@ main > div:nth-of-type(3)::before,
 main > div:nth-of-type(4)::before {
     display: block;
 
-    width: 42px;
-    height: 42px;
+    width: 40px;
+    height: 40px;
 
-    margin-bottom: 18px;
+    margin-bottom: 16px;
 
-    border-radius: 12px;
+    border-radius: 11px;
 
     background: var(--primary-light);
+
     color: var(--primary);
 
     font-family: var(--font-heading);
-    font-size: 1.1rem;
+    font-size: 1rem;
     font-weight: 800;
 
     text-align: center;
-    line-height: 42px;
+    line-height: 40px;
 }
 
 main > div:nth-of-type(1)::before {
@@ -442,16 +466,18 @@ main > div:nth-of-type(4)::before {
 
 .summary {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
 
-    margin: 36px 0 58px;
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 16px;
+
+    margin: 32px 0 50px;
 }
 
 .summary .card {
-    min-height: 150px;
+    min-height: 140px;
 
-    padding: 24px;
+    padding: 23px;
 
     background: var(--surface);
 
@@ -471,12 +497,12 @@ main > div:nth-of-type(4)::before {
 }
 
 .summary h2 {
-    margin-bottom: 8px;
+    margin-bottom: 6px;
 
     color: var(--text-muted);
 
     font-family: var(--font-body);
-    font-size: 0.78rem;
+    font-size: 0.75rem;
     font-weight: 700;
 
     letter-spacing: 0.08em;
@@ -489,7 +515,7 @@ main > div:nth-of-type(4)::before {
     color: var(--text);
 
     font-family: var(--font-heading);
-    font-size: 2.7rem;
+    font-size: 2.45rem;
     font-weight: 800;
 
     letter-spacing: -0.05em;
@@ -507,7 +533,7 @@ main > div:nth-of-type(4)::before {
 table {
     width: 100%;
 
-    margin: 18px 0 48px;
+    margin: 16px 0 44px;
 
     border-collapse: separate;
     border-spacing: 0;
@@ -524,7 +550,7 @@ table {
 
 th,
 td {
-    padding: 15px 18px;
+    padding: 14px 17px;
 
     border-bottom: 1px solid var(--border-light);
 
@@ -536,7 +562,7 @@ th {
 
     color: var(--text-muted);
 
-    font-size: 0.74rem;
+    font-size: 0.73rem;
     font-weight: 700;
 
     letter-spacing: 0.07em;
@@ -545,7 +571,8 @@ th {
 
 td {
     color: var(--text-secondary);
-    font-size: 0.92rem;
+
+    font-size: 0.91rem;
 }
 
 tbody tr {
@@ -570,7 +597,7 @@ form {
 
     margin: 0 auto;
 
-    padding: 36px;
+    padding: 34px;
 
     background: var(--surface);
 
@@ -591,7 +618,7 @@ form p {
 }
 
 .mb-3 {
-    margin-bottom: 18px;
+    margin-bottom: 17px;
 }
 
 input[type="text"],
@@ -600,9 +627,9 @@ input[type="email"],
 input[type="number"] {
     width: 100% !important;
 
-    min-height: 48px;
+    min-height: 47px;
 
-    padding: 12px 14px;
+    padding: 11px 14px;
 
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
@@ -612,12 +639,11 @@ input[type="number"] {
     color: var(--text);
 
     font-family: var(--font-body);
-    font-size: 0.95rem;
+    font-size: 0.94rem;
 
     transition:
         border-color var(--transition),
-        box-shadow var(--transition),
-        background-color var(--transition);
+        box-shadow var(--transition);
 }
 
 input[type="text"]:hover,
@@ -635,10 +661,8 @@ input[type="number"]:focus {
 
     border-color: var(--primary);
 
-    background: #ffffff;
-
     box-shadow:
-        0 0 0 4px rgba(37, 99, 235, 0.1);
+        0 0 0 4px rgba(37, 99, 235, 0.09);
 }
 
 form button {
@@ -648,29 +672,27 @@ form button {
 
 
 /* =========================================================
-   QUESTION PAGE
+   QUESTION / PRACTICE FORM
    ========================================================= */
-
-.question-container {
-    width: min(760px, 100%);
-    margin: 0 auto;
-}
 
 main > form:has(input[type="radio"]) {
     width: min(760px, 100%);
 
-    padding: 36px;
+    padding: 34px;
 
     box-shadow: var(--shadow-md);
 }
 
 form label:has(input[type="radio"]) {
     display: flex;
-    align-items: center;
-    gap: 14px;
 
-    margin: 12px 0;
-    padding: 17px 18px;
+    align-items: center;
+
+    gap: 13px;
+
+    margin: 11px 0;
+
+    padding: 16px 17px;
 
     background: #ffffff;
 
@@ -679,7 +701,7 @@ form label:has(input[type="radio"]) {
 
     color: var(--text);
 
-    font-size: 0.98rem;
+    font-size: 0.96rem;
     font-weight: 500;
 
     cursor: pointer;
@@ -692,6 +714,7 @@ form label:has(input[type="radio"]) {
 
 form label:has(input[type="radio"]):hover {
     border-color: #93c5fd;
+
     background: var(--primary-light);
 
     transform: translateX(2px);
@@ -700,50 +723,21 @@ form label:has(input[type="radio"]):hover {
 input[type="radio"] {
     flex: 0 0 auto;
 
-    width: 19px;
-    height: 19px;
+    width: 18px;
+    height: 18px;
 
     accent-color: var(--primary);
 }
 
 
 /* =========================================================
-   FEEDBACK
-   ========================================================= */
-
-main > form + h2 {
-    margin-top: 30px;
-}
-
-.feedback-correct {
-    padding: 18px 20px;
-
-    border: 1px solid var(--success-border);
-    border-radius: var(--radius-md);
-
-    background: var(--success-light);
-    color: var(--success);
-}
-
-.feedback-incorrect {
-    padding: 18px 20px;
-
-    border: 1px solid var(--danger-border);
-    border-radius: var(--radius-md);
-
-    background: var(--danger-light);
-    color: var(--danger);
-}
-
-
-/* =========================================================
-   RESULT PAGE
+   RESULTS
    ========================================================= */
 
 main > h1 + h2 {
-    margin-top: 30px;
+    margin-top: 26px;
 
-    font-size: clamp(3rem, 8vw, 5rem);
+    font-size: clamp(2.5rem, 6vw, 4rem);
 
     color: var(--primary);
 
@@ -753,23 +747,26 @@ main > h1 + h2 {
 main > h1 + h2 + h3 {
     display: inline-flex;
 
-    margin-bottom: 25px;
-    padding: 8px 14px;
+    margin-bottom: 22px;
+
+    padding: 7px 13px;
 
     border-radius: 999px;
 
     background: var(--primary-light);
+
     color: var(--primary);
 
     font-family: var(--font-body);
-    font-size: 1rem;
+
+    font-size: 0.95rem;
     font-weight: 700;
 }
 
 hr {
     height: 1px;
 
-    margin: 38px 0;
+    margin: 34px 0;
 
     border: 0;
 
@@ -778,32 +775,7 @@ hr {
 
 
 /* =========================================================
-   ERROR PAGE
-   ========================================================= */
-
-.error-page {
-    max-width: 650px;
-
-    margin: 60px auto;
-    padding: 40px;
-
-    text-align: center;
-
-    background: var(--surface);
-
-    border: 1px solid var(--danger-border);
-    border-radius: var(--radius-xl);
-
-    box-shadow: var(--shadow-lg);
-}
-
-.error-page h1 {
-    color: var(--danger);
-}
-
-
-/* =========================================================
-   STATUS COLORS
+   SUCCESS / ERROR
    ========================================================= */
 
 .correct {
@@ -816,17 +788,53 @@ hr {
     font-weight: 700;
 }
 
+.feedback-correct {
+    padding: 17px 19px;
 
-/* =========================================================
-   LINKS
-   ========================================================= */
+    border: 1px solid var(--success-border);
+    border-radius: var(--radius-md);
 
-main a:not(.button) {
-    font-weight: 600;
+    background: var(--success-light);
+
+    color: var(--success);
 }
 
-main a:not(.button):hover {
-    text-decoration: underline;
+.feedback-incorrect {
+    padding: 17px 19px;
+
+    border: 1px solid var(--danger-border);
+    border-radius: var(--radius-md);
+
+    background: var(--danger-light);
+
+    color: var(--danger);
+}
+
+
+/* =========================================================
+   ERROR PAGE
+   ========================================================= */
+
+.error-page {
+    max-width: 620px;
+
+    margin: 50px auto;
+
+    padding: 36px;
+
+    text-align: center;
+
+    background: var(--surface);
+
+    border: 1px solid var(--danger-border);
+
+    border-radius: var(--radius-xl);
+
+    box-shadow: var(--shadow-lg);
+}
+
+.error-page h1 {
+    color: var(--danger);
 }
 
 
@@ -853,14 +861,14 @@ main a:not(.button):hover {
 
 
 /* =========================================================
-   RESPONSIVE — TABLET
+   TABLET
    ========================================================= */
 
 @media (max-width: 850px) {
 
     main {
         width: min(92%, 700px);
-        padding-top: 55px;
+        padding-top: 48px;
     }
 
     .summary {
@@ -875,12 +883,11 @@ main a:not(.button):hover {
         padding-left: 4%;
         padding-right: 4%;
     }
-
 }
 
 
 /* =========================================================
-   RESPONSIVE — MOBILE
+   MOBILE
    ========================================================= */
 
 @media (max-width: 600px) {
@@ -892,35 +899,39 @@ main a:not(.button):hover {
     nav {
         min-height: auto;
 
-        padding: 14px 5%;
+        padding: 13px 5%;
 
         flex-wrap: wrap;
-        gap: 4px;
+
+        gap: 3px;
     }
 
     nav::before {
         width: 100%;
-        margin-bottom: 6px;
+
+        margin-bottom: 5px;
     }
 
     nav a {
-        min-height: 36px;
-        padding: 7px 10px;
+        min-height: 35px;
 
-        font-size: 0.86rem;
+        padding: 6px 9px;
+
+        font-size: 0.84rem;
     }
 
     main {
         width: 92%;
-        padding: 45px 0 70px;
+
+        padding: 42px 0 65px;
     }
 
     h1 {
-        font-size: 2.65rem;
+        font-size: 2.35rem;
     }
 
     h2 {
-        font-size: 1.5rem;
+        font-size: 1.45rem;
     }
 
     main > p {
@@ -928,42 +939,45 @@ main a:not(.button):hover {
     }
 
     main > div {
-        padding: 22px;
+        padding: 21px;
     }
 
     form {
         padding: 25px 20px;
+
         border-radius: var(--radius-lg);
     }
 
     table {
         display: block;
+
         overflow-x: auto;
+
         white-space: nowrap;
     }
 
     th,
     td {
-        padding: 13px 15px;
+        padding: 12px 14px;
     }
 
     .summary {
         gap: 12px;
-        margin-bottom: 42px;
+
+        margin-bottom: 40px;
     }
 
     .summary .card {
-        padding: 20px;
+        padding: 19px;
     }
 
     .summary p {
-        font-size: 2.3rem;
+        font-size: 2.2rem;
     }
 
     form label:has(input[type="radio"]) {
-        padding: 15px;
+        padding: 14px;
     }
-
 }
 
 
@@ -979,8 +993,9 @@ main a:not(.button):hover {
         scroll-behavior: auto !important;
 
         transition-duration: 0.01ms !important;
+
         animation-duration: 0.01ms !important;
+
         animation-iteration-count: 1 !important;
     }
-
 }
