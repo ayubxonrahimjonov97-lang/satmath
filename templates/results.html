@@ -1,31 +1,29 @@
 {% extends "layout.html" %}
+{% from "_ring.html" import ring %}
+
+{% block title %}Results{% endblock %}
 
 {% block main %}
 
-    <h1>Practice Complete!</h1>
+    <div class="sheet results">
+        {{ ring(percentage, "Accuracy") }}
 
-    <h2>{{ score }} / {{ total }}</h2>
+        <div>
+            <h1>Practice complete!</h1>
+            <p class="lead">
+                You got {{ score }} of {{ total }} right in {{ domain }}.
+            </p>
 
-    <h3>{{ percentage }}%</h3>
+            <dl class="tally">
+                <div class="is-right"><dt>Correct</dt><dd>{{ score }}</dd></div>
+                <div class="is-wrong"><dt>Incorrect</dt><dd>{{ total - score }}</dd></div>
+            </dl>
 
-    <p>{{ domain }} Practice</p>
-
-    <hr>
-
-    <div>
-        <h3>Correct</h3>
-        <p>{{ score }}</p>
+            <div class="actions">
+                <a class="button" href="{{ url_for('practice') }}">Practice again</a>
+                <a class="button button-quiet" href="{{ url_for('dashboard') }}">Dashboard</a>
+            </div>
+        </div>
     </div>
-
-    <div>
-        <h3>Incorrect</h3>
-        <p>{{ total - score }}</p>
-    </div>
-
-    <hr>
-
-    <a href="{{ url_for('practice') }}">
-        Practice Again
-    </a>
 
 {% endblock %}

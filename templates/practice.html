@@ -1,33 +1,65 @@
 {% extends "layout.html" %}
 
+{% block title %}Practice{% endblock %}
+
 {% block main %}
 
     <h1>Practice SAT Math</h1>
 
-    <p>Choose a domain to start practicing.</p>
+    <p class="lead">Choose a domain to start. Each session has up to 10 questions.</p>
 
-    <div>
-        <h2>Algebra</h2>
-        <p>Practice linear equations, systems, inequalities, and more.</p>
-        <a href="/practice/algebra">Practice Algebra</a>
-    </div>
+    <div class="domains">
 
-    <div>
-        <h2>Advanced Math</h2>
-        <p>Practice quadratics, polynomials, functions, and more.</p>
-        <a href="/practice/advanced-math">Practice Advanced Math</a>
-    </div>
+        <a class="domain" href="{{ url_for('practice_domain', domain='algebra') }}">
+            <svg viewBox="0 0 160 100" aria-hidden="true">
+                <path class="axis" d="M10 80H150M30 6V94" />
+                <path class="curve" d="M14 90L128 10" />
+                <path class="curve-alt" d="M20 22L146 72" />
+                <circle class="vertex" cx="78" cy="45" r="5" />
+            </svg>
+            <h2>Algebra</h2>
+            <p>Linear equations, systems, inequalities, and more.</p>
+            <span class="go">Practice algebra</span>
+        </a>
 
-    <div>
-        <h2>Problem-Solving & Data Analysis</h2>
-        <p>Practice ratios, percentages, statistics, and data analysis.</p>
-        <a href="/practice/problem-solving">Practice Problem Solving</a>
-    </div>
+        <a class="domain" href="{{ url_for('practice_domain', domain='advanced-math') }}">
+            <svg viewBox="0 0 160 100" aria-hidden="true">
+                <path class="axis" d="M10 50H150M80 6V94" />
+                <path class="curve" d="M24 92C46 -30 64 30 80 50S114 130 136 8" />
+                <circle class="vertex" cx="80" cy="50" r="5" />
+            </svg>
+            <h2>Advanced Math</h2>
+            <p>Quadratics, polynomials, functions, and more.</p>
+            <span class="go">Practice advanced math</span>
+        </a>
 
-    <div>
-        <h2>Geometry & Trigonometry</h2>
-        <p>Practice area, volume, circles, triangles, and trigonometry.</p>
-        <a href="/practice/geometry">Practice Geometry</a>
+        <a class="domain" href="{{ url_for('practice_domain', domain='problem-solving') }}">
+            <svg viewBox="0 0 160 100" aria-hidden="true">
+                <path class="axis" d="M20 6V88H150" />
+                <path class="curve-alt" d="M26 80L144 16" />
+                <g class="dots">
+                    <circle cx="38" cy="66" r="4" /><circle cx="54" cy="72" r="4" />
+                    <circle cx="66" cy="50" r="4" /><circle cx="82" cy="56" r="4" />
+                    <circle cx="96" cy="36" r="4" /><circle cx="112" cy="42" r="4" />
+                    <circle cx="126" cy="18" r="4" /><circle cx="138" cy="28" r="4" />
+                </g>
+            </svg>
+            <h2>Problem-Solving &amp; Data Analysis</h2>
+            <p>Ratios, percentages, statistics, and data analysis.</p>
+            <span class="go">Practice problem solving</span>
+        </a>
+
+        <a class="domain" href="{{ url_for('practice_domain', domain='geometry') }}">
+            <svg viewBox="0 0 160 100" aria-hidden="true">
+                <circle class="curve-alt" cx="80" cy="50" r="43" />
+                <path class="curve" d="M37 50H123L101.5 12.76Z" />
+                <circle class="vertex" cx="80" cy="50" r="4" />
+            </svg>
+            <h2>Geometry &amp; Trigonometry</h2>
+            <p>Area, volume, circles, triangles, and trigonometry.</p>
+            <span class="go">Practice geometry</span>
+        </a>
+
     </div>
 
 {% endblock %}
