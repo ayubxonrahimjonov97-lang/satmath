@@ -1,86 +1,81 @@
 {% extends "layout.html" %}
+{% from "_ring.html" import ring %}
+
+{% block title %}Dashboard{% endblock %}
 
 {% block main %}
 
-    <h1>Your Dashboard</h1>
+    <h1>Your dashboard</h1>
 
-    <section class="summary">
-        <div class="card">
-            <h2>Total Questions</h2>
-            <p>{{ total }}</p>
-        </div>
+    {% if total %}
 
-        <div class="card">
-            <h2>Correct Answers</h2>
-            <p>{{ correct }}</p>
-        </div>
+    <div class="dash-top">
 
-        <div class="card">
-            <h2>Accuracy</h2>
-            <p>{{ percentage }}%</p>
-        </div>
-    </section>
+        <section class="sheet overview" aria-label="Overall">
+            {{ ring(percentage, "Accuracy") }}
+            <dl class="tally">
+                <div><dt>Answered</dt><dd>{{ total }}</dd></div>
+                <div class="is-right"><dt>Correct</dt><dd>{{ correct }}</dd></div>
+            </dl>
+        </section>
 
-    <h2>Performance by Domain</h2>
-
-    {% if domains %}
-        <table>
-            <thead>
-                <tr>
-                    <th>Domain</th>
-                    <th>Correct</th>
-                    <th>Attempted</th>
-                    <th>Accuracy</th>
-                </tr>
-            </thead>
-
-            <tbody>
+        <section class="sheet">
+            <h2>Accuracy by domain</h2>
+            <ul class="bars">
                 {% for domain in domains %}
-                    <tr>
-                        <td>{{ domain.domain }}</td>
-                        <td>{{ domain.correct }}</td>
-                        <td>{{ domain.total }}</td>
-                        <td>
-                            {{ (domain.correct * 100 / domain.total) | round }}%
-                        </td>
-                    </tr>
+                {% set accuracy = (domain.correct * 100 / domain.total) | round | int %}
+                <li>
+                    <span class="bar-name">{{ domain.domain }}</span>
+                    <span class="bar-value">{{ accuracy }}% <small>{{ domain.correct }} of {{ domain.total }}</small></span>
+                    <span class="bar" aria-hidden="true"><span style="width: {{ accuracy }}%"></span></span>
+                </li>
                 {% endfor %}
-            </tbody>
-        </table>
-    {% else %}
-        <p>You have not answered any questions yet.</p>
-    {% endif %}
+            </ul>
+        </section>
 
-    <h2>Recent Attempts</h2>
+    </div>
 
-    {% if recent_attempts %}
+    <h2>Recent attempts</h2>
+
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Recent attempts">
         <table>
             <thead>
                 <tr>
+                    <th>Question</th>
                     <th>Domain</th>
-                    <th>Selected</th>
+                    <th>Answer</th>
                     <th>Result</th>
                     <th>Date</th>
                 </tr>
             </thead>
-
             <tbody>
                 {% for attempt in recent_attempts %}
-                    <tr>
-                        <td>{{ attempt.domain }}</td>
-                        <td>{{ attempt.selected_answer }}</td>
-                        <td>
-                            {% if attempt.is_correct %}
-                                Correct
-                            {% else %}
-                                Incorrect
-                            {% endif %}
-                        </td>
-                        <td>{{ attempt.attempted_at }}</td>
-                    </tr>
+                <tr>
+                    <td class="cell-question" data-math>{{ attempt.question }}</td>
+                    <td>{{ attempt.domain }}</td>
+                    <td>{{ attempt.selected_answer }}</td>
+                    <td>
+                        {% if attempt.is_correct %}
+                        <span class="result is-right">Correct</span>
+                        {% else %}
+                        <span class="result is-wrong">Incorrect</span>
+                        {% endif %}
+                    </td>
+                    <td class="cell-date">{{ (attempt.attempted_at | string)[:10] }}</td>
+                </tr>
                 {% endfor %}
             </tbody>
         </table>
+    </div>
+
+    {% else %}
+
+    <div class="sheet empty">
+        <h2>Nothing to plot yet</h2>
+        <p>Answer a few questions and your accuracy will show up here.</p>
+        <a class="button" href="{{ url_for('practice') }}">Start practicing</a>
+    </div>
+
     {% endif %}
 
 {% endblock %}

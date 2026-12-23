@@ -1,11 +1,13 @@
 {% extends "layout.html" %}
 
+{% block title %}Error {{ code }}{% endblock %}
+
 {% block main %}
 
-    <h1> Error {{ code }}</h1>
-
-    <p> {{ message }}</p>
-
-    <a href = "/">Return home</a>
+    <div class="sheet empty">
+        <h1>Error {{ code }}</h1>
+        <p class="lead">{{ message }}</p>
+        <a class="button" href="{{ url_for('index') }}">Return home</a>
+    </div>
 
 {% endblock %}

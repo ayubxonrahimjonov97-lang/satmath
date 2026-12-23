@@ -1,83 +1,84 @@
 {% extends "layout.html" %}
 
+{% block title %}{{ question.domain }}{% endblock %}
+
 {% block main %}
 
-    <h1>{{ question.domain }}</h1>
+    {% set answered = is_correct is not none %}
+    {% set total = session["practice_questions"] | length %}
+    {# The session index has already moved on once an answer is submitted. #}
+    {% set number = session["current_question"] if answered else session["current_question"] + 1 %}
+    {% set choices = [
+        ("A", question.choice_a),
+        ("B", question.choice_b),
+        ("C", question.choice_c),
+        ("D", question.choice_d)
+    ] %}
 
-    <h2>{{ question.question }}</h2>
+    <div class="sheet">
 
-    {% if is_correct is none %}
+        <div class="sheet-top">
+            <h1>{{ question.domain }}</h1>
+            <p>Question {{ number }} of {{ total }}</p>
+        </div>
 
-        <form method="post">
+        <progress value="{{ session['current_question'] }}" max="{{ total }}" aria-label="Questions answered"></progress>
 
-            <label>
-                <input type="radio" name="answer" value="A">
-                A) {{ question.choice_a }}
-            </label>
-            
-            <br>
+        <h2 class="problem" id="problem" data-math>{{ question.question }}</h2>
 
-            <label>
-                <input type="radio" name="answer" value="B">
-                B) {{ question.choice_b }}
-            </label>
+        {% if not answered %}
 
-            <br>
+            <form method="post" id="answer-form">
+                <div class="choices" role="radiogroup" aria-labelledby="problem">
+                    {% for letter, text in choices %}
+                    <label class="choice">
+                        <input type="radio" name="answer" value="{{ letter }}" required>
+                        <span class="bubble" aria-hidden="true">{{ letter }}</span>
+                        <span class="choice-text" data-math>{{ text }}</span>
+                    </label>
+                    {% endfor %}
+                </div>
 
-            <label>
-                <input type="radio" name="answer" value="C">
-                C) {{ question.choice_c }}
-            </label>
-
-            <br>
-
-            <label>
-                <input type="radio" name="answer" value="D">
-                D) {{ question.choice_d }}
-            </label>
-
-            <br><br>
-
-            <button type="submit">Submit Answer</button>
-
-        </form>
-
-    {% else %}
-
-        {% if is_correct %}
-
-            <h2>Correct!</h2>
+                <div class="actions">
+                    <button class="button" type="submit">Submit answer</button>
+                    <p class="hint">Press <kbd>A</kbd> to <kbd>D</kbd> to choose, <kbd>Enter</kbd> to submit.</p>
+                </div>
+            </form>
 
         {% else %}
 
-            <h2>Incorrect</h2>
+            <div class="choices">
+                {% for letter, text in choices %}
+                <div class="choice
+                    {%- if letter == question.correct_answer %} is-right
+                    {%- elif letter == selected_answer %} is-wrong{% endif %}">
+                    <span class="bubble" aria-hidden="true">{{ letter }}</span>
+                    <span class="choice-text" data-math>{{ text }}</span>
+                    {% if letter == question.correct_answer %}
+                    <span class="mark">{{ "Your answer, correct" if is_correct else "Correct answer" }}</span>
+                    {% elif letter == selected_answer %}
+                    <span class="mark">Your answer</span>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
 
-            <p>
-                Correct answer:
-                {{ question.correct_answer }}
-            </p>
+            <section class="explanation {{ 'is-right' if is_correct else 'is-wrong' }}">
+                <h2>{{ "Correct!" if is_correct else "Incorrect" }}</h2>
+                <p data-math>{{ question.explanation }}</p>
+            </section>
+
+            <div class="actions">
+                {% if next_question_id %}
+                <a class="button" href="{{ url_for('question', question_id=next_question_id) }}">Next question</a>
+                {% else %}
+                <a class="button" href="{{ url_for('results') }}">View results</a>
+                <a class="button button-quiet" href="{{ url_for('dashboard') }}">Dashboard</a>
+                {% endif %}
+            </div>
 
         {% endif %}
 
-        <h3>Explanation</h3>
-
-        <p>{{ question.explanation }}</p>
-
-        {% if next_question_id %}
-
-            <a href="{{ url_for('question', question_id=next_question_id) }}">
-                Next Question
-            </a>
-
-       {% else %}
-
-      <h3>You completed this practice session!</h3>
-
-      <a href="{{ url_for('results') }}">View Results</a>
-      <a href="{{ url_for('dashboard') }}">Dashboard</a>
-
-       {% endif %}
-
-    {% endif %}
+    </div>
 
 {% endblock %}

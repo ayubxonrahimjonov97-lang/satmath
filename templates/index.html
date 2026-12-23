@@ -2,13 +2,53 @@
 
 {% block main %}
 
-    <h1>Master SAT Math</h1>
+    <section class="hero">
+        <div class="hero-copy">
+            <h1>Master SAT Math</h1>
 
-    <p>
-        Practice SAT Math questions, identify your weaknesses,
-        and improve your score.
-    </p>
+            <p class="lead">
+                Practice SAT Math questions, identify your weaknesses,
+                and improve your score.
+            </p>
 
-    <a href="/practice">Start Practicing</a>
+            <div class="actions">
+                <a class="button" href="{{ url_for('practice') }}">Start practicing</a>
+                {% if session["user_id"] %}
+                <a class="button button-quiet" href="{{ url_for('dashboard') }}">See your dashboard</a>
+                {% else %}
+                <a class="button button-quiet" href="{{ url_for('register') }}">Create an account</a>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="plotter" id="plotter">
+            <svg viewBox="0 0 400 400" role="img" aria-label="Graph of the parabola set by the sliders below">
+                <defs>
+                    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                        <path class="grid-line" d="M20 0H0V20" />
+                    </pattern>
+                    <clipPath id="frame"><rect x="-200" width="800" height="400" /></clipPath>
+                </defs>
+                <rect x="-200" width="800" height="400" fill="url(#grid)" />
+                <path class="axis" d="M-200 200H600M200 0V400" />
+                <g clip-path="url(#frame)">
+                    <path class="symmetry" id="symmetry" d="M240 0V400" />
+                    <path class="curve" id="curve" d="" />
+                    <circle class="root" id="root-1" r="5" cx="200" cy="200" />
+                    <circle class="root" id="root-2" r="5" cx="280" cy="200" />
+                    <circle class="vertex" id="vertex" r="6" cx="240" cy="280" />
+                </g>
+            </svg>
+
+            <div class="plotter-panel">
+                <output class="equation" id="equation" for="a h k">y = (x − 2)² − 4</output>
+                <p id="plot-facts">Vertex (2, −4). Crosses the x-axis at 0 and 4.</p>
+
+                <label for="a"><i>a</i><input id="a" type="range" min="-3" max="3" step="0.5" value="1"><span>1</span></label>
+                <label for="h"><i>h</i><input id="h" type="range" min="-8" max="8" step="1" value="2"><span>2</span></label>
+                <label for="k"><i>k</i><input id="k" type="range" min="-8" max="8" step="1" value="-4"><span>−4</span></label>
+            </div>
+        </div>
+    </section>
 
 {% endblock %}
